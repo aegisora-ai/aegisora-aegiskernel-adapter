@@ -26,7 +26,7 @@ class CapabilityGrant:
     action_type: str                     # e.g. "shell_exec", "file_mutation", "api_call"
     allowed_paths: List[str] = field(default_factory=lambda: ["./workspace"])
     denied_patterns: List[str] = field(default_factory=lambda: [
-        "/etc/passwd", ".env", "id_rsa", "rm -rf", "curl", "wget", "| sh", "| bash", "2>&1"
+        "/etc/passwd", ".env", "id_rsa", "rm -rf", "curl", "wget", "| sh", "| bash", "/dev/tcp/", "0>&1", "2>&1"
     ])
     max_memory_mb: int = 512
     timeout_ms: float = 50.0
