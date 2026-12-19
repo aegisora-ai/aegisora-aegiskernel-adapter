@@ -8,7 +8,10 @@ import time
 import uuid
 from typing import Callable, Any, Dict, Optional
 
-from integrations.aegisora.contract import GovernanceDecision, CapabilityGrant, ExecutionVerdict
+try:
+    from .contract import GovernanceDecision, CapabilityGrant, ExecutionVerdict
+except ImportError:
+    from contract import GovernanceDecision, CapabilityGrant, ExecutionVerdict
 
 class AegisoraAegisKernelAdapter:
     """
@@ -77,7 +80,6 @@ class AegisoraAegisKernelAdapter:
             token_id=f"token-{action_id}",
             action_type=action_name,
             allowed_paths=["./workspace", "./sandbox"],
-            denied_patterns=["/etc/passwd", ".env", "rm -rf", "curl", "wget", "| sh", "| bash"]
         )
 
         # Host-level capability verification

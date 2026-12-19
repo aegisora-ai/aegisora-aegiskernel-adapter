@@ -51,7 +51,7 @@ Autonomous AI coding agents (CrewAI, LangGraph, AutoGen, Claude Code) interact w
 ## 💻 Quick Start
 
 ```python
-from integrations.aegisora.adapter import AegisoraAegisKernelAdapter
+from adapter import AegisoraAegisKernelAdapter
 
 adapter = AegisoraAegisKernelAdapter()
 
@@ -73,5 +73,6 @@ print(f"Audit Hash: {verdict.forensic_hash}")
 Run the end-to-end integration benchmark:
 
 ```bash
-python integrations/aegisora/test_adapter.py
+python3 test_adapter.py
+python3 -m unittest -v
 ```
